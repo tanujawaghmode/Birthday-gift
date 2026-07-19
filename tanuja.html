@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff4e8d,#8f5cff,#3cc8ff);
+    background-size:300% 300%;
+    animation:bgMove 10s infinite alternate;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+@keyframes bgMove{
+    0%{background-position:left;}
+    100%{background-position:right;}
+}
+
+.container{
+    width:90%;
+    max-width:450px;
+    text-align:center;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:35px;
+    color:white;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+    z-index:5;
+}
+
+h1{
+    font-size:2.4rem;
+    margin-bottom:15px;
+    text-shadow:0 0 15px #fff;
+    animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 8px white;}
+to{ text-shadow:0 0 25px yellow;}
+}
+
+p{
+    font-size:1.1rem;
+    line-height:1.7;
+}
+
+button{
+    margin-top:25px;
+    border:none;
+    padding:14px 35px;
+    font-size:18px;
+    border-radius:50px;
+    background:white;
+    color:#ff2b72;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#ffe600;
+}
+
+/* Balloons */
+
+.balloon{
+    position:absolute;
+    bottom:-150px;
+    width:60px;
+    height:75px;
+    border-radius:50%;
+    animation:float linear infinite;
+}
+
+.balloon:before{
+    content:'';
+    position:absolute;
+    width:2px;
+    height:90px;
+    background:white;
+    left:50%;
+    top:75px;
+}
+
+.balloon1{left:10%;background:#ff3b6f;animation-duration:10s;}
+.balloon2{left:30%;background:#ffd93b;animation-duration:12s;}
+.balloon3{left:55%;background:#38ff7b;animation-duration:9s;}
+.balloon4{left:80%;background:#3cc8ff;animation-duration:11s;}
+
+@keyframes float{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-120vh);
+}
+}
+
+/* Confetti */
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:18px;
+    top:-20px;
+    opacity:.9;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(720deg);
+}
+}
+
+@media(max-width:480px){
+
+h1{
+font-size:2rem;
+}
+
+p{
+font-size:1rem;
+}
+
+.container{
+padding:28px;
+}
+
+button{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="balloon balloon1"></div>
+<div class="balloon balloon2"></div>
+<div class="balloon balloon3"></div>
+<div class="balloon balloon4"></div>
+
+<div class="container">
+
+<h1>🎉 Happy Birthday! 🎂</h1>
+
+<p>
+Wishing you endless happiness, unforgettable memories,
+lots of laughter, success, good health, and all the joy your heart can hold.
+May every dream you have come true.
+Have an amazing birthday! ❤️
+</p>
+
+<button onclick="celebrate()">
+🎁 Celebrate!
+</button>
+
+</div>
+
+<!-- Optional Music -->
+<!-- Replace birthday.mp3 with your own file -->
+<audio id="music" loop>
+<source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const colors=[
+"#ff4d4d",
+"#00e5ff",
+"#ffee00",
+"#7dff4d",
+"#ff66ff",
+"#ffffff",
+"#ff9800"
+];
+
+function createConfetti(){
+
+for(let i=0;i<200;i++){
+
+let confetti=document.createElement("div");
+
+confetti.className="confetti";
+
+confetti.style.left=Math.random()*100+"vw";
+
+confetti.style.background=
+colors[Math.floor(Math.random()*colors.length)];
+
+confetti.style.width=
+(Math.random()*8+6)+"px";
+
+confetti.style.height=
+(Math.random()*16+10)+"px";
+
+confetti.style.animationDuration=
+(Math.random()*3+2)+"s";
+
+document.body.appendChild(confetti);
+
+setTimeout(()=>{
+confetti.remove();
+},5000);
+
+}
+
+}
+
+function celebrate(){
+
+createConfetti();
+
+let music=document.getElementById("music");
+
+music.play().catch(()=>{});
+
+}
+
+window.onload=()=>{
+
+setInterval(createConfetti,4000);
+
+}
+
+</script>
+
+</body>
+</html>
